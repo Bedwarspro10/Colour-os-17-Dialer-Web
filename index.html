@@ -271,6 +271,143 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
     }
+
+
+    /* Final refinement layer: precise spacing, resilient layout and motion */
+    :root {
+      --page: #f8f9fb;
+      --ink: #202124;
+      --muted: #5f6368;
+      --blue: #1a73e8;
+      --blue-dark: #1765cc;
+      --line: #e8eaed;
+      --radius: 24px;
+      --shadow: 0 18px 54px rgba(60,64,67,.10);
+    }
+    html { scroll-padding-top: 84px; }
+    body { overflow-x: clip; }
+    img, video, svg { max-width: 100%; }
+    a:focus-visible, button:focus-visible { outline: 3px solid rgba(26,115,232,.45); outline-offset: 3px; }
+    .wrap { width: min(1160px, calc(100% - 64px)); }
+    .topbar { background: rgba(248,249,251,.9); border-bottom-color: rgba(218,220,224,.85); }
+    .nav { min-height: 72px; }
+    .nav-links { gap: clamp(16px, 2.4vw, 30px); font-size: 13px; }
+    .nav-button, .btn-primary { background: #1a73e8; box-shadow: 0 2px 7px rgba(26,115,232,.2); }
+    .nav-button:hover, .btn-primary:hover { background: #1765cc; box-shadow: 0 7px 18px rgba(26,115,232,.22); }
+    .hero { padding: clamp(70px, 8vw, 108px) 0 78px; }
+    .hero-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(36px,6vw,76px); }
+    h1 { font-size: clamp(52px, 6vw, 78px); letter-spacing: -.075em; line-height: 1.015; }
+    h2 { letter-spacing: -.065em; }
+    .hero-description { font-size: 16px; line-height: 1.78; }
+    .overline { letter-spacing: .085em; }
+    .hero-visual { min-width: 0; min-height: 500px; }
+    .device-stage { width: 100%; max-width: 470px; min-height: 450px; }
+    .device-card { width: min(310px, 76%); min-height: 390px; box-shadow: 0 24px 65px rgba(60,64,67,.13), inset 0 1px 0 #fff; }
+    .float-card { max-width: 190px; }
+    .float-card.ai { right: 0; top: 56px; }
+    .float-card.design { left: 0; bottom: 38px; }
+    .release-bar { background: #fff; }
+    .release-stat strong { font-size: 19px; }
+    .section { padding: clamp(78px, 9vw, 112px) 0; }
+    .section-heading { margin-bottom: 46px; }
+    .section-heading h2 { font-size: clamp(38px, 4.4vw, 54px); line-height: 1.08; }
+    .section-heading p { max-width: 570px; margin-inline: auto; font-size: 14px; line-height: 1.8; }
+    .feature-large, .feature-small, .list-item, .download-panel, .preview-shell { box-shadow: 0 5px 24px rgba(60,64,67,.035); }
+    .feature-large { border-radius: 28px; }
+    .feature-small, .list-item { border-radius: 22px; }
+    .feature-small { transition: transform .28s ease, box-shadow .28s ease; }
+    .feature-small:hover, .list-item:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(60,64,67,.08); }
+    .list-item { transition: transform .28s ease, box-shadow .28s ease; }
+    .ai-panel { border-radius: 30px; box-shadow: 0 22px 60px rgba(32,50,83,.16); }
+    .ai-logo-shell { animation: logoFloat 5.5s ease-in-out infinite; }
+    .ai-emblem { animation: emblemPulse 7s ease-in-out infinite; }
+    .preview-shell { border-radius: 25px; }
+    .preview-shell video { background: #111827; }
+    .download-panel { border-radius: 26px; }
+    .beta-box { background: #fffaf0; }
+    .final-cta { background: linear-gradient(180deg,#f1f6fd 0%,#f8f9fb 100%); }
+    footer { background: #fff; }
+    .reveal { transform: translateY(22px); }
+    .hero-content.reveal.visible { animation: heroEnter .75s cubic-bezier(.2,.75,.25,1) both; }
+    .hero-visual.reveal.visible { animation: heroEnter .9s .08s cubic-bezier(.2,.75,.25,1) both; }
+    .device-card { animation: deviceDrift 7s ease-in-out infinite; }
+    .float-card.ai { animation: floatIn 6s ease-in-out infinite; }
+    .float-card.design { animation: floatIn 6.5s .4s ease-in-out infinite; }
+    @keyframes heroEnter { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes deviceDrift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes floatIn { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes logoFloat { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(1deg); } }
+    @keyframes emblemPulse { 0%,100% { box-shadow: 0 0 0 25px rgba(255,255,255,.025), inset 0 0 60px rgba(96,183,255,.1); } 50% { box-shadow: 0 0 0 32px rgba(255,255,255,.035), inset 0 0 75px rgba(96,183,255,.18); } }
+    @media (max-width: 900px) {
+      .wrap { width: min(100% - 48px, 760px); }
+      .hero-layout { grid-template-columns: minmax(0,1fr); gap: 28px; }
+      .hero-visual { min-height: 455px; }
+      .device-stage { min-height: 440px; }
+      .ai-panel { gap: 24px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 36px); }
+      .nav { min-height: 66px; gap: 10px; }
+      .identity-copy strong { font-size: 13px; }
+      .identity-copy small { font-size: 9px; }
+      .nav-button { min-height: 38px; padding-inline: 13px; }
+      .hero { padding: 58px 0 46px; }
+      .hero-layout { gap: 18px; }
+      h1 { font-size: clamp(46px, 12.2vw, 66px); line-height: 1.02; }
+      .hero-description { font-size: 14px; line-height: 1.75; }
+      .hero-visual { min-height: 390px; margin-inline: -4px; }
+      .device-stage { min-height: 385px; }
+      .device-card { width: min(270px, 72vw); min-height: 340px; padding: 28px 18px; border-radius: 32px; }
+      .app-icon { width: 120px; height: 120px; }
+      .app-icon img, .app-icon-fallback { width: 98px; height: 98px; }
+      .float-card { max-width: 160px; padding: 9px 10px; gap: 8px; }
+      .float-card.ai { top: 18px; right: 1px; }
+      .float-card.design { bottom: 17px; left: 1px; }
+      .float-symbol { width: 29px; height: 29px; }
+      .float-card strong { font-size: 10px; }
+      .float-card small { font-size: 9px; }
+      .section-heading h2 { font-size: clamp(35px, 9vw, 44px); }
+      .feature-large { min-height: 385px; }
+      .feature-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .list-item { min-width: 0; }
+      .ai-panel { padding: 40px 22px 34px; }
+      .ai-content h2 { font-size: clamp(36px, 10vw, 43px); }
+      .ai-emblem { width: 205px; height: 205px; }
+      .ai-logo-shell { width: 116px; height: 116px; }
+      .ai-logo-shell img { width: 88px; height: 88px; }
+      .preview-meta { align-items: flex-start; }
+      .preview-meta strong { line-height: 1.45; }
+      .preview-chip { white-space: normal; text-align: center; line-height: 1.4; }
+      .download-panel { padding: 23px 18px; }
+    }
+    @media (max-width: 420px) {
+      .nav-button { font-size: 10px; padding-inline: 10px; }
+      .identity { gap: 8px; }
+      .identity img { width: 28px; height: 28px; }
+      .hero-footnote { justify-content: center; }
+      .float-card { max-width: 145px; }
+      .feature-list { grid-template-columns: 1fr; }
+      .list-item { min-height: 0; }
+      .preview-meta { flex-direction: column; gap: 10px; }
+      .preview-chip { align-self: flex-start; }
+      .spec-row { font-size: 11px; }
+    }
+    @media (max-width: 350px) {
+      .nav-actions { gap: 6px; }
+      .nav-button { min-height: 36px; }
+      .menu-toggle { width: 37px; height: 37px; }
+      .float-card { display: none; }
+      .hero-visual { min-height: 360px; }
+      .device-stage { min-height: 350px; }
+    }
+    @media (hover: none) {
+      .feature-small:hover, .list-item:hover { transform: none; box-shadow: 0 5px 24px rgba(60,64,67,.035); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .device-card, .float-card.ai, .float-card.design, .ai-logo-shell, .ai-emblem { animation: none !important; }
+      .feature-small, .list-item { transition: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -288,7 +425,7 @@
         <a href="#download">Download</a>
       </nav>
       <div class="nav-actions">
-        <a class="nav-button" href="https://github.com/Bedwarspro10/C-os17-dialer-ota-update/releases/download/v5.0.8/ODialer-v8.6.3.apk" target="_blank" rel="noopener noreferrer">Get ODialer <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 18v2h14v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="nav-button" href="https://github.com/Bedwarspro10/C-os17-dialer-ota-update/releases/download/v5.0.8/ODialer-v8.6.3.apk" target="_self">Get ODialer <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 18v2h14v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" width="19" height="19" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       </div>
     </div>
@@ -302,7 +439,7 @@
           <h1>Calling,<br>with a <span class="headline-accent">new point of view.</span></h1>
           <p class="hero-description">A more considered dialer experience, shaped by the visual language of ColorOS 17. Discover refined glass details, smoother interactions and the introduction of ZYREN AI.</p>
           <div class="hero-buttons">
-            <a class="btn btn-primary" href="https://github.com/Bedwarspro10/C-os17-dialer-ota-update/releases/download/v5.0.8/ODialer-v8.6.3.apk" target="_blank" rel="noopener noreferrer">Download ODialer <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 18v2h14v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn-primary" href="https://github.com/Bedwarspro10/C-os17-dialer-ota-update/releases/download/v5.0.8/ODialer-v8.6.3.apk" target="_self">Download ODialer <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 18v2h14v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a class="btn btn-secondary" href="#features">Discover the update <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
           <div class="hero-footnote">
@@ -438,7 +575,7 @@
               <div class="beta-title"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 22 20H2L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5m0 3h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Beta release notice</div>
               <p>This is a beta release. Some features may have bugs or limitations. Please report issues and share your feedback to help improve ODialer.</p>
             </div>
-            <div class="download-actions"><a class="btn btn-primary" href="https://github.com/Bedwarspro10/C-os17-dialer-ota-update/releases/download/v5.0.8/ODialer-v8.6.3.apk" target="_blank" rel="noopener noreferrer">Download ODialer 8.6.3 <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 18v2h14v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            <div class="download-actions"><a class="btn btn-primary" href="https://github.com/Bedwarspro10/C-os17-dialer-ota-update/releases/download/v5.0.8/ODialer-v8.6.3.apk" target="_self">Download ODialer 8.6.3 <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 18v2h14v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
             <p class="download-caption">Download hosted on GitHub Releases.</p>
           </div>
         </div>
@@ -450,7 +587,7 @@
         <span class="section-kicker">The next evolution starts here</span>
         <h2>ODialer. Reimagining the digital experience.</h2>
         <p>Designed with intention. Built to make everyday calls feel better.</p>
-        <a class="btn btn-primary" href="https://github.com/Bedwarspro10/C-os17-dialer-ota-update/releases/download/v5.0.8/ODialer-v8.6.3.apk" target="_blank" rel="noopener noreferrer">Get ODialer 8.6.3 Beta <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 18v2h14v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-primary" href="https://github.com/Bedwarspro10/C-os17-dialer-ota-update/releases/download/v5.0.8/ODialer-v8.6.3.apk" target="_self">Get ODialer 8.6.3 Beta <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 18v2h14v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </section>
   </main>
@@ -463,32 +600,49 @@
   </footer>
 
   <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    menuToggle?.addEventListener('click', () => {
-      const open = mainNav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(open));
-      menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    });
-    mainNav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      mainNav.classList.remove('open');
-      menuToggle?.setAttribute('aria-expanded', 'false');
-      menuToggle?.setAttribute('aria-label', 'Open navigation');
-    }));
-    const revealItems = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      revealItems.forEach(item => observer.observe(item));
-    } else {
-      revealItems.forEach(item => item.classList.add('visible'));
-    }
+    (() => {
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      const setMenu = (open) => {
+        if (!menuToggle || !mainNav) return;
+        mainNav.classList.toggle('open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      };
+      menuToggle?.addEventListener('click', () => {
+        setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
+      });
+      mainNav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') setMenu(false);
+      });
+      document.addEventListener('click', event => {
+        if (mainNav?.classList.contains('open') && !mainNav.contains(event.target) && !menuToggle?.contains(event.target)) setMenu(false);
+      });
+
+      const revealItems = document.querySelectorAll('.reveal');
+      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      if ('IntersectionObserver' in window && !reduceMotion) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
+        revealItems.forEach(item => observer.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add('visible'));
+      }
+
+      // If an image is unavailable, reveal a deliberate fallback rather than an empty frame.
+      document.querySelectorAll('img').forEach(img => {
+        img.addEventListener('error', () => {
+          img.dataset.assetMissing = 'true';
+        }, { once: true });
+      });
+    })();
   </script>
 </body>
 </html>
